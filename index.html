@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0F766E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Rota Lucrativa | Arquivo Prático</title>
+  <style>
+    :root {
+      --bg: #F4F6F8;
+      --card: #FFFFFF;
+      --primary: #0F766E;
+      --primary-soft: #CCFBF1;
+      --primary-dark: #115E59;
+      --text: #1E293B;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --success: #16A34A;
+      --success-bg: #DCFCE7;
+      --warning: #D97706;
+      --warning-bg: #FEF3C7;
+      --danger: #DC2626;
+      --danger-bg: #FEE2E2;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 94px;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--card);
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.3px;
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+
+    .month-select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      outline: none;
+    }
+
+    main {
+      padding: 16px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .hero-label {
+      font-size: 0.82rem;
+      opacity: 0.92;
+    }
+
+    .cost-pill {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .hero-value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.8px;
+      margin-bottom: 12px;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    /* Semáforo estilo CPMA */
+    .semaforo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .semaforo-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
+    }
+
+    .semaforo-card.ok { border-color: #86EFAC; background: #F0FDF4; }
+    .semaforo-card.warn { border-color: #FCD34D; background: #FFFBEB; }
+    .semaforo-card.low { border-color: #FCA5A5; background: #FEF2F2; }
+
+    .sem-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .sem-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .sem-target {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .stat-title {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    .stat-num {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-num.green { color: var(--success); }
+    .stat-num.red { color: var(--danger); }
+
+    .section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .helper-text {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      line-height: 1.4;
+    }
+
+    .progress-wrap {
+      background: var(--bg);
+      height: 10px;
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.96rem;
+      background: #FFFFFF;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+
+    .btn-outline {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    .history-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .hist-main {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .hist-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .hist-right {
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .del-btn {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Resultado Copiloto */
+    .calc-result {
+      padding: 16px;
+      border-radius: 14px;
+      margin-top: 14px;
+      text-align: center;
+      display: none;
+    }
+
+    .calc-result.great {
+      background: var(--success-bg);
+      color: #14532D;
+      border: 1.5px solid #86EFAC;
+    }
+
+    .calc-result.medium {
+      background: var(--warning-bg);
+      color: #78350F;
+      border: 1.5px solid #FCD34D;
+    }
+
+    .calc-result.bad {
+      background: var(--danger-bg);
+      color: #7F1D1D;
+      border: 1.5px solid #FCA5A5;
+    }
+
+    /* Manutenção */
+    .maint-item {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .maint-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .maint-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .maint-meta {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .reset-maint-btn {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: none;
+      padding: 4px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Navegação 5 abas */
+    nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 8px 2px 12px;
+      z-index: 30;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 1.18rem;
+      line-height: 1;
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1E293B;
+      color: #FFF;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 50;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toast.show { opacity: 1; }
+
+    .empty-state {
+      text-align: center;
+      padding: 18px 10px;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand-sub">Arquivo Prático</div>
+      <div class="brand-title">Rota Lucrativa</div>
+    </div>
+    <input type="month" id="monthFilter" class="month-select" onchange="renderAll()" />
+  </header>
+
+  <div id="toast" class="toast">Salvo com sucesso!</div>
+
+  <main>
+    <!-- TELA 1: PAINEL (DASHBOARD ESTILO CPMA) -->
+    <section id="screen-home" class="screen active">
+      <div class="card hero-card">
+        <div class="hero-top">
+          <span class="hero-label">Lucro Líquido Real</span>
+          <span class="cost-pill" id="kpiCostPerKm">Custo: R$ 0,00/km</span>
+        </div>
+        <div class="hero-value" id="kpiNetProfit">R$ 0,00</div>
+        <div class="hero-badges">
+          <span class="badge" id="kpiAvgConsumption">Média: 0,0 km/L</span>
+          <span class="badge" id="kpiTotalHours">0,0h trabalhadas</span>
+          <span class="badge" id="kpiTotalKm">0 km</span>
+        </div>
+      </div>
+
+      <!-- Semáforo de Eficiência (Bruto por KM e por Hora vs Meta) -->
+      <div class="semaforo-grid">
+        <div class="semaforo-card" id="semKmCard">
+          <div class="sem-header">
+            <span>Ganho Bruto / KM</span>
+            <span id="semKmStatus">⚪</span>
+          </div>
+          <div class="sem-val" id="kpiGrossPerKm">R$ 0,00</div>
+          <div class="sem-target" id="semKmTarget">Meta: R$ 1,80/km</div>
+        </div>
+
+        <div class="semaforo-card" id="semHourCard">
+          <div class="sem-header">
+            <span>Ganho Bruto / Hora</span>
+            <span id="semHourStatus">⚪</span>
+          </div>
+          <div class="sem-val" id="kpiGrossPerHour">R$ 0,00</div>
+          <div class="sem-target" id="semHourTarget">Meta: R$ 40,00/h</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="stat-box">
+          <div class="stat-title">Faturamento Bruto</div>
+          <div class="stat-num green" id="kpiGross">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Combustível + Gastos</div>
+          <div class="stat-num red" id="kpiExpenses">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Reserva Manutenção</div>
+          <div class="stat-num" id="kpiMaintReserve">R$ 0,00</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-title">Custo Fixo Veículo</div>
+          <div class="stat-num" id="kpiFixedCost">R$ 0,00</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Meta de Lucro Líquido</span>
+          <span id="goalPercent" style="color: var(--primary);">0%</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="goalBar"></div>
+        </div>
+        <div class="helper-text" id="goalText" style="margin-bottom:0;">
+          Configure sua meta na aba Ajustes.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">
+          <span>Últimos Lançamentos</span>
+          <span style="font-size:0.75rem; color:var(--muted);" id="recordsCount">0 registros</span>
+        </div>
+        <div id="historyList">
+          <div class="empty-state">Nenhum lançamento neste mês ainda.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: LANÇAR TURNO -->
+    <section id="screen-shift" class="screen">
+      <div class="card">
+        <div class="section-title">Registrar Turno</div>
+        <p class="helper-text">Lance os valores do dia. Os KMs rodados já atualizam automaticamente o hodômetro de manutenção.</p>
+
+        <form id="shiftForm" onsubmit="saveShift(event)">
+          <div class="form-group">
+            <label>Data do Turno</label>
+            <input type="date" id="shiftDate" required />
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="form-group">
+              <label>Uber (R$)</label>
+              <input type="number" step="0.01" id="uberVal" placeholder="0,00" />
+            </div>
+            <div class="form-group">
+              <label>99 / InDrive (R$)</label>
+              <input type="number" step="0.01" id="app99Val" placeholder="0,00" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Particular / Gorjetas (R$)</label>
+            <input type="number" step="0.01" id="extraVal" placeholder="0,00" />
+          </div>
+
+          <div class="grid-2" style="margin-bottom:0;">
+            <div class="form-group">
+              <label>KM Rodados</label>
+              <input type="number" step="0.1" id="shiftKm" placeholder="Ex: 145" required />
+            </div>
+            <div class="form-group">
+              <label>Horas Trabalhadas</label>
+              <input type="number" step="0.1" id="shiftHours" placeholder="Ex: 8.5" required />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Salvar Turno</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 3: ABASTECER E GASTOS -->
+    <section id="screen-expense" class="screen">
+      <div class="card">
+        <div class="section-title">Abastecimento e Despesas</div>
+        <p class="helper-text">Informe os litros abastecidos para calcular sua média de KM/L e o custo real por quilômetro.</p>
+
+        <form id="expenseForm" onsubmit="saveExpense(event)">
+          <div class="form-group">
+            <label>Data</label>
+            <input type="date" id="expDate" required />
+          </div>
+
+          <div class="form-group">
+            <label>Categoria</label>
+            <select id="expCategory" onchange="toggleFuelFields()">
+              <option value="Combustível">Combustível</option>
+              <option value="Alimentação na Rua">Alimentação / Água na Rua</option>
+              <option value="Lavagem / Estética">Lavagem / Higienização</option>
+              <option value="Manutenção">Manutenção / Peças</option>
+              <option value="Outros">Outros (Pedágio, Estacionamento)</option>
+            </select>
+          </div>
+
+          <div id="fuelFields" class="grid-2" style="margin-bottom:0;">
+            <div class="form-group">
+              <label>Combustível</label>
+              <select id="fuelType">
+                <option value="Gasolina">Gasolina</option>
+                <option value="Etanol">Etanol</option>
+                <option value="GNV">GNV</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Litros / m³</label>
+              <input type="number" step="0.01" id="fuelLiters" placeholder="Ex: 32.5" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Valor Pago (R$)</label>
+            <input type="number" step="0.01" id="expValue" placeholder="Ex: 180,00" required />
+          </div>
+
+          <div class="form-group">
+            <label>Observação (Opcional)</label>
+            <input type="text" id="expNote" placeholder="Ex: Posto Shell / Almoço" />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Registrar Despesa</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- TELA 4: COPILOTO / SIMULADOR DE CORRIDA -->
+    <section id="screen-copilot" class="screen">
+      <div class="card">
+        <div class="section-title">Copiloto: Analisar Corrida</div>
+        <p class="helper-text">Compara automaticamente com suas metas de R$/KM, R$/Hora e com o custo real por KM do seu carro.</p>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Valor da Corrida (R$)</label>
+            <input type="number" step="0.01" id="simPrice" placeholder="Ex: 18,50" />
+          </div>
+          <div class="form-group">
+            <label>KM Total (Embarque + Rota)</label>
+            <input type="number" step="0.1" id="simKm" placeholder="Ex: 9.5" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Tempo Total (Minutos)</label>
+            <input type="number" id="simMin" placeholder="Ex: 22" />
+          </div>
+          <div class="form-group">
+            <label>Custo por KM do Carro (R$)</label>
+            <input type="number" step="0.01" id="simCostKm" />
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="calculateRide()">Calcular Agora</button>
+
+        <div id="calcResult" class="calc-result"></div>
+      </div>
+
+      <!-- Controle Preventivo Estilo CPMA -->
+      <div class="card">
+        <div class="section-title">
+          <span>Manutenção Preventiva</span>
+          <span style="font-size:0.75rem; color:var(--primary); font-weight:700;" id="odometerBadge">Hodômetro: 0 km</span>
+        </div>
+        <p class="helper-text">Acompanha o desgaste com base nos KMs lançados nos seus turnos.</p>
+        <div id="maintList"></div>
+      </div>
+    </section>
+
+    <!-- TELA 5: PARÂMETROS E AJUSTES -->
+    <section id="screen-settings" class="screen">
+      <div class="card">
+        <div class="section-title">Parâmetros de Decisão (Estilo CPMA)</div>
+        <p class="helper-text">Defina os valores mínimos que você aceita rodar para o semáforo e o copiloto guiarem suas escolhas.</p>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Meta Mínima por KM (R$)</label>
+            <input type="number" step="0.05" id="cfgTargetKm" placeholder="1.80" />
+          </div>
+          <div class="form-group">
+            <label>Meta Mínima por Hora (R$)</label>
+            <input type="number" step="1" id="cfgTargetHour" placeholder="40.00" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Média do Carro (KM/L)</label>
+            <input type="number" step="0.1" id="cfgAvgKmL" placeholder="11.0" />
+          </div>
+          <div class="form-group">
+            <label>Preço Combustível (R$/L)</label>
+            <input type="number" step="0.01" id="cfgFuelPrice" placeholder="5.89" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Custos Fixos e Reserva do Veículo</div>
+
+        <div class="form-group">
+          <label>Parcela ou Aluguel Mensal (R$)</label>
+          <input type="number" step="0.01" id="cfgCarPayment" placeholder="0,00" />
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Seguro + Rastreador (R$/mês)</label>
+            <input type="number" step="0.01" id="cfgInsurance" placeholder="0,00" />
+          </div>
+          <div class="form-group">
+            <label>IPVA Mensal (Anual ÷ 12)</label>
+            <input type="number" step="0.01" id="cfgTax" placeholder="0,00" />
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:0;">
+          <div class="form-group">
+            <label>Reserva Manutenção (R$/KM)</label>
+            <input type="number" step="0.01" id="cfgMaintKm" placeholder="0.18" />
+          </div>
+          <div class="form-group">
+            <label>Meta Lucro Líquido (R$/mês)</label>
+            <input type="number" step="10" id="cfgGoal" placeholder="4000" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Hodômetro Atual do Veículo (KM)</label>
+          <input type="number" step="1" id="cfgOdometer" placeholder="Ex: 45200" />
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="saveSettings()">Salvar Todos os Parâmetros</button>
+        <button type="button" class="btn btn-outline" onclick="exportBackup()">Baixar Backup dos Dados (.json)</button>
+      </div>
+    </section>
+  </main>
+
+  <nav>
+    <button class="nav-btn active" onclick="switchTab('home', this)">
+      <span class="nav-icon">📊</span>
+      <span>Painel</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('shift', this)">
+      <span class="nav-icon">➕</span>
+      <span>Turno</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('expense', this)">
+      <span class="nav-icon">⛽</span>
+      <span>Gastos</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('copilot', this)">
+      <span class="nav-icon">🎯</span>
+      <span>Copiloto</span>
+    </button>
+    <button class="nav-btn" onclick="switchTab('settings', this)">
+      <span class="nav-icon">⚙️</span>
+      <span>Ajustes</span>
+    </button>
+  </nav>
+
+  <script>
+    const STORAGE_KEY = 'rota_lucrativa_cpma_v2';
+
+    let appData = {
+      settings: {
+        targetKm: 1.80,
+        targetHour: 40.00,
+        avgKmL: 11.0,
+        fuelPrice: 5.89,
+        carPayment: 0,
+        insurance: 0,
+        tax: 0,
+        maintKm: 0.18,
+        goal: 4000,
+        odometer: 0
+      },
+      maintenance: [
+        { id: 'oil', name: 'Troca de Óleo e Filtro', interval: 10000, lastKm: 0 },
+        { id: 'align', name: 'Alinhamento e Balanceamento', interval: 10000, lastKm: 0 },
+        { id: 'brakes', name: 'Pastilhas de Freio', interval: 25000, lastKm: 0 },
+        { id: 'tires', name: 'Jogo de Pneus', interval: 45000, lastKm: 0 }
+      ],
+      shifts: [],
+      expenses: []
+    };
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          appData = {
+            ...appData,
+            ...parsed,
+            settings: { ...appData.settings, ...(parsed.settings || {}) }
+          };
+        } catch (e) {
+          console.error('Erro ao ler dados', e);
+        }
+      }
+
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+
+      document.getElementById('monthFilter').value = `${yyyy}-${mm}`;
+      document.getElementById('shiftDate').value = `${yyyy}-${mm}-${dd}`;
+      document.getElementById('expDate').value = `${yyyy}-${mm}-${dd}`;
+
+      loadSettingsInputs();
+      renderAll();
+    }
+
+    function persist() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appData));
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function switchTab(tabName, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`screen-${tabName}`).classList.add('active');
+      btn.classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function getRealCostPerKm() {
+      const s = appData.settings;
+      const fuelCostKm = (s.avgKmL > 0) ? (s.fuelPrice / s.avgKmL) : 0;
+      return fuelCostKm + (s.maintKm || 0);
+    }
+
+    function toggleFuelFields() {
+      const cat = document.getElementById('expCategory').value;
+      document.getElementById('fuelFields').style.display = (cat === 'Combustível') ? 'grid' : 'none';
+    }
+
+    function saveShift(e) {
+      e.preventDefault();
+      const date = document.getElementById('shiftDate').value;
+      const uber = parseFloat(document.getElementById('uberVal').value) || 0;
+      const app99 = parseFloat(document.getElementById('app99Val').value) || 0;
+      const extra = parseFloat(document.getElementById('extraVal').value) || 0;
+      const km = parseFloat(document.getElementById('shiftKm').value) || 0;
+      const hours = parseFloat(document.getElementById('shiftHours').value) || 0;
+
+      const gross = uber + app99 + extra;
+      if (gross <= 0) {
+        showToast('Informe pelo menos um ganho.');
+        return;
+      }
+
+      appData.shifts.push({
+        id: Date.now(),
+        date,
+        uber,
+        app99,
+        extra,
+        gross,
+        km,
+        hours
+      });
+
+      // Atualiza hodômetro automaticamente
+      appData.settings.odometer = (appData.settings.odometer || 0) + km;
+      document.getElementById('cfgOdometer').value = Math.round(appData.settings.odometer);
+
+      persist();
+      document.getElementById('uberVal').value = '';
+      document.getElementById('app99Val').value = '';
+      document.getElementById('extraVal').value = '';
+      document.getElementById('shiftKm').value = '';
+      document.getElementById('shiftHours').value = '';
+
+      showToast('Turno salvo e hodômetro atualizado!');
+      renderAll();
+      switchTab('home', document.querySelectorAll('.nav-btn')[0]);
+    }
+
+    function saveExpense(e) {
+      e.preventDefault();
+      const date = document.getElementById('expDate').value;
+      const category = document.getElementById('expCategory').value;
+      const fuelType = document.getElementById('fuelType').value;
+      const liters = parseFloat(document.getElementById('fuelLiters').value) || 0;
+      const value = parseFloat(document.getElementById('expValue').value) || 0;
+      const note = document.getElementById('expNote').value.trim();
+
+      if (value <= 0) {
+        showToast('Informe o valor pago.');
+        return;
+      }
+
+      // Atualiza preço médio do litro se informou litros
+      if (category === 'Combustível' && liters > 0) {
+        appData.settings.fuelPrice = parseFloat((value / liters).toFixed(2));
+        document.getElementById('cfgFuelPrice').value = appData.settings.fuelPrice;
+      }
+
+      appData.expenses.push({
+        id: Date.now(),
+        date,
+        category,
+        fuelType: category === 'Combustível' ? fuelType : '',
+        liters: category === 'Combustível' ? liters : 0,
+        value,
+        note
+      });
+
+      persist();
+      document.getElementById('fuelLiters').value = '';
+      document.getElementById('expValue').value = '';
+      document.getElementById('expNote').value = '';
+
+      showToast('Gasto registrado!');
+      renderAll();
+      switchTab('home', document.querySelectorAll('.nav-btn')[0]);
+    }
+
+    function loadSettingsInputs() {
+      const s = appData.settings;
+      document.getElementById('cfgTargetKm').value = s.targetKm;
+      document.getElementById('cfgTargetHour').value = s.targetHour;
+      document.getElementById('cfgAvgKmL').value = s.avgKmL;
+      document.getElementById('cfgFuelPrice').value = s.fuelPrice;
+      document.getElementById('cfgCarPayment').value = s.carPayment || '';
+      document.getElementById('cfgInsurance').value = s.insurance || '';
+      document.getElementById('cfgTax').value = s.tax || '';
+      document.getElementById('cfgMaintKm').value = s.maintKm;
+      document.getElementById('cfgGoal').value = s.goal;
+      document.getElementById('cfgOdometer').value = s.odometer || '';
+    }
+
+    function saveSettings() {
+      const newOdo = parseFloat(document.getElementById('cfgOdometer').value) || 0;
+      const oldOdo = appData.settings.odometer || 0;
+
+      appData.settings = {
+        targetKm: parseFloat(document.getElementById('cfgTargetKm').value) || 1.80,
+        targetHour: parseFloat(document.getElementById('cfgTargetHour').value) || 40.00,
+        avgKmL: parseFloat(document.getElementById('cfgAvgKmL').value) || 11.0,
+        fuelPrice: parseFloat(document.getElementById('cfgFuelPrice').value) || 5.89,
+        carPayment: parseFloat(document.getElementById('cfgCarPayment').value) || 0,
+        insurance: parseFloat(document.getElementById('cfgInsurance').value) || 0,
+        tax: parseFloat(document.getElementById('cfgTax').value) || 0,
+        maintKm: parseFloat(document.getElementById('cfgMaintKm').value) || 0,
+        goal: parseFloat(document.getElementById('cfgGoal').value) || 0,
+        odometer: newOdo
+      };
+
+      // Se o motorista configurou o hodômetro pela primeira vez, inicializa as manutenções nele
+      if (oldOdo === 0 && newOdo > 0) {
+        appData.maintenance.forEach(m => {
+          if (m.lastKm === 0) m.lastKm = newOdo;
+        });
+      }
+
+      persist();
+      renderAll();
+      showToast('Parâmetros salvos!');
+    }
+
+    function resetMaintenance(id) {
+      const item = appData.maintenance.find(m => m.id === id);
+      if (item) {
+        item.lastKm = appData.settings.odometer || 0;
+        persist();
+        renderMaintenance();
+        showToast(`${item.name} zerado no hodômetro atual!`);
+      }
+    }
+
+    function deleteRecord(type, id) {
+      if (type === 'shift') {
+        const target = appData.shifts.find(item => item.id === id);
+        if (target) {
+          appData.settings.odometer = Math.max(0, (appData.settings.odometer || 0) - target.km);
+        }
+        appData.shifts = appData.shifts.filter(item => item.id !== id);
+      } else {
+        appData.expenses = appData.expenses.filter(item => item.id !== id);
+      }
+      persist();
+      renderAll();
+      showToast('Registro excluído.');
+    }
+
+    function calculateRide() {
+      const price = parseFloat(document.getElementById('simPrice').value) || 0;
+      const km = parseFloat(document.getElementById('simKm').value) || 0;
+      const min = parseFloat(document.getElementById('simMin').value) || 0;
+      const costKm = parseFloat(document.getElementById('simCostKm').value) || 0;
+
+      if (price <= 0 || km <= 0 || min <= 0) {
+        showToast('Preencha valor, KM e minutos.');
+        return;
+      }
+
+      const perKm = price / km;
+      const perHour = (price / min) * 60;
+      const tripCost = km * costKm;
+      const netGain = price - tripCost;
+
+      const tKm = appData.settings.targetKm || 1.80;
+      const tHour = appData.settings.targetHour || 40.00;
+
+      const box = document.getElementById('calcResult');
+      box.style.display = 'block';
+
+      if (perKm >= tKm && perHour >= tHour) {
+        box.className = 'calc-result great';
+        box.innerHTML = `
+          <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🟢 EXCELENTE — BATE SUAS METAS</div>
+          <div style="font-size:0.88rem; line-height:1.45;">
+            <strong>${formatBRL(perKm)}/km</strong> (Meta: ${formatBRL(tKm)})<br/>
+            <strong>${formatBRL(perHour)}/hora</strong> (Meta: ${formatBRL(tHour)})<br/>
+            Sobra livre estimada: <strong>${formatBRL(netGain)}</strong>
+          </div>
+        `;
+      } else if (perKm >= tKm * 0.85 && perHour >= tHour * 0.85 && netGain > 0) {
+        box.className = 'calc-result medium';
+        box.innerHTML = `
+          <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🟡 ACEITÁVEL — NA MÉDIA</div>
+          <div style="font-size:0.88rem; line-height:1.45;">
+            <strong>${formatBRL(perKm)}/km</strong> • <strong>${formatBRL(perHour)}/hora</strong><br/>
+            Sobra livre estimada: <strong>${formatBRL(netGain)}</strong>
+          </div>
+        `;
+      } else {
+        box.className = 'calc-result bad';
+        box.innerHTML = `
+          <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">🔴 CORRIDA FRACA — ABAIXO DA META</div>
+          <div style="font-size:0.88rem; line-height:1.45;">
+            <strong>${formatBRL(perKm)}/km</strong> (Meta: ${formatBRL(tKm)})<br/>
+            <strong>${formatBRL(perHour)}/hora</strong> (Meta: ${formatBRL(tHour)})<br/>
+            Sobra livre estimada: <strong>${formatBRL(netGain)}</strong>
+          </div>
+        `;
+      }
+    }
+
+    function exportBackup() {
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(appData, null, 2));
+      const dlAnchor = document.createElement('a');
+      dlAnchor.setAttribute("href", dataStr);
+      dlAnchor.setAttribute("download", "backup_rota_lucrativa.json");
+      document.body.appendChild(dlAnchor);
+      dlAnchor.click();
+      dlAnchor.remove();
+      showToast('Backup baixado!');
+    }
+
+    function renderMaintenance() {
+      const odo = appData.settings.odometer || 0;
+      document.getElementById('odometerBadge').textContent = `Hodômetro: ${Math.round(odo).toLocaleString('pt-BR')} km`;
+
+      const container = document.getElementById('maintList');
+      container.innerHTML = appData.maintenance.map(m => {
+        const driven = Math.max(0, odo - m.lastKm);
+        const remaining = m.interval - driven;
+        const pct = Math.min(100, (driven / m.interval) * 100);
+        let barColor = 'var(--primary)';
+        let statusText = `Faltam ${Math.round(remaining).toLocaleString('pt-BR')} km`;
+
+        if (remaining <= 0) {
+          barColor = 'var(--danger)';
+          statusText = `Vencido há ${Math.abs(Math.round(remaining)).toLocaleString('pt-BR')} km`;
+        } else if (remaining <= 1000) {
+          barColor = 'var(--warning)';
+          statusText = `Atenção: faltam ${Math.round(remaining).toLocaleString('pt-BR')} km`;
+        }
+
+        return `
+          <div class="maint-item">
+            <div class="maint-top">
+              <span>${m.name}</span>
+              <button class="reset-maint-btn" onclick="resetMaintenance('${m.id}')">Troquei Hoje</button>
+            </div>
+            <div class="maint-meta">Intervalo: ${m.interval.toLocaleString('pt-BR')} km • ${statusText}</div>
+            <div class="progress-wrap" style="height:7px; margin-top:6px;">
+              <div class="progress-bar" style="width:${pct}%; background:${barColor};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAll() {
+      const selectedMonth = document.getElementById('monthFilter').value;
+      const monthShifts = appData.shifts.filter(s => s.date.startsWith(selectedMonth));
+      const monthExpenses = appData.expenses.filter(e => e.date.startsWith(selectedMonth));
+
+      const grossTotal = monthShifts.reduce((acc, s) => acc + s.gross, 0);
+      const kmTotal = monthShifts.reduce((acc, s) => acc + s.km, 0);
+      const hoursTotal = monthShifts.reduce((acc, s) => acc + s.hours, 0);
+
+      const expensesTotal = monthExpenses.reduce((acc, e) => acc + e.value, 0);
+      const litersTotal = monthExpenses
+        .filter(e => e.category === 'Combustível')
+        .reduce((acc, e) => acc + e.liters, 0);
+
+      // Se houver abastecimento registrado no mês, atualiza a média real
+      const avgCons = (litersTotal > 0 && kmTotal > 0) ? (kmTotal / litersTotal) : (appData.settings.avgKmL || 0);
+      const realCostKm = getRealCostPerKm();
+      document.getElementById('simCostKm').value = realCostKm.toFixed(2);
+
+      const maintReserve = kmTotal * (appData.settings.maintKm || 0);
+      const fixedCost = (appData.settings.carPayment || 0) + (appData.settings.insurance || 0) + (appData.settings.tax || 0);
+      const netProfit = grossTotal - expensesTotal - maintReserve - fixedCost;
+
+      document.getElementById('kpiNetProfit').textContent = formatBRL(netProfit);
+      document.getElementById('kpiCostPerKm').textContent = `Custo: ${formatBRL(realCostKm)}/km`;
+      document.getElementById('kpiAvgConsumption').textContent = `Média: ${avgCons.toFixed(1)} km/L`;
+      document.getElementById('kpiTotalHours').textContent = `${hoursTotal.toFixed(1)}h`;
+      document.getElementById('kpiTotalKm').textContent = `${kmTotal.toFixed(0)} km`;
+
+      document.getElementById('kpiGross').textContent = formatBRL(grossTotal);
+      document.getElementById('kpiExpenses').textContent = formatBRL(expensesTotal);
+      document.getElementById('kpiMaintReserve').textContent = formatBRL(maintReserve);
+      document.getElementById('kpiFixedCost').textContent = formatBRL(fixedCost);
+
+      // Semáforo R$/KM e R$/Hora
+      const grossPerKm = kmTotal > 0 ? (grossTotal / kmTotal) : 0;
+      const grossPerHour = hoursTotal > 0 ? (grossTotal / hoursTotal) : 0;
+      const tKm = appData.settings.targetKm || 1.80;
+      const tHour = appData.settings.targetHour || 40.00;
+
+      document.getElementById('kpiGrossPerKm').textContent = formatBRL(grossPerKm);
+      document.getElementById('semKmTarget').textContent = `Meta: ${formatBRL(tKm)}/km`;
+      const kmCard = document.getElementById('semKmCard');
+      kmCard.className = 'semaforo-card';
+      if (kmTotal > 0) {
+        if (grossPerKm >= tKm) { kmCard.classList.add('ok'); document.getElementById('semKmStatus').textContent = '🟢'; }
+        else if (grossPerKm >= tKm * 0.85) { kmCard.classList.add('warn'); document.getElementById('semKmStatus').textContent = '🟡'; }
+        else { kmCard.classList.add('low'); document.getElementById('semKmStatus').textContent = '🔴'; }
+      } else {
+        document.getElementById('semKmStatus').textContent = '⚪';
+      }
+
+      document.getElementById('kpiGrossPerHour').textContent = formatBRL(grossPerHour);
+      document.getElementById('semHourTarget').textContent = `Meta: ${formatBRL(tHour)}/h`;
+      const hrCard = document.getElementById('semHourCard');
+      hrCard.className = 'semaforo-card';
+      if (hoursTotal > 0) {
+        if (grossPerHour >= tHour) { hrCard.classList.add('ok'); document.getElementById('semHourStatus').textContent = '🟢'; }
+        else if (grossPerHour >= tHour * 0.85) { hrCard.classList.add('warn'); document.getElementById('semHourStatus').textContent = '🟡'; }
+        else { hrCard.classList.add('low'); document.getElementById('semHourStatus').textContent = '🔴'; }
+      } else {
+        document.getElementById('semHourStatus').textContent = '⚪';
+      }
+
+      // Barra de Meta
+      const goal = appData.settings.goal || 0;
+      const pct = goal > 0 ? Math.max(0, Math.min(100, (netProfit / goal) * 100)) : 0;
+      document.getElementById('goalPercent').textContent = `${pct.toFixed(0)}%`;
+      document.getElementById('goalBar').style.width = `${pct}%`;
+
+      if (goal > 0) {
+        const remaining = Math.max(0, goal - netProfit);
+        document.getElementById('goalText').textContent = remaining > 0
+          ? `Faltam ${formatBRL(remaining)} livres para bater sua meta de ${formatBRL(goal)}.`
+          : `Meta de ${formatBRL(goal)} atingida neste mês!`;
+      }
+
+      // Histórico
+      const combined = [
+        ...monthShifts.map(s => ({
+          id: s.id,
+          type: 'shift',
+          date: s.date,
+          title: `Turno (${s.km} km • ${s.hours}h)`,
+          sub: `Uber: ${formatBRL(s.uber)} | 99: ${formatBRL(s.app99)}`,
+          amount: s.gross,
+          isPositive: true
+        })),
+        ...monthExpenses.map(e => ({
+          id: e.id,
+          type: 'expense',
+          date: e.date,
+          title: e.category + (e.fuelType ? ` (${e.fuelType})` : ''),
+          sub: e.note || (e.liters > 0 ? `${e.liters} L abastecidos` : 'Despesa registrada'),
+          amount: e.value,
+          isPositive: false
+        }))
+      ].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
+
+      document.getElementById('recordsCount').textContent = `${combined.length} registros`;
+
+      const listEl = document.getElementById('historyList');
+      if (combined.length === 0) {
+        listEl.innerHTML = '<div class="empty-state">Nenhum lançamento neste mês. Use as abas abaixo para começar.</div>';
+      } else {
+        listEl.innerHTML = combined.slice(0, 15).map(item => {
+          const parts = item.date.split('-');
+          const brDate = `${parts[2]}/${parts[1]}`;
+          const color = item.isPositive ? 'var(--success)' : 'var(--danger)';
+          const sign = item.isPositive ? '+' : '-';
+          return `
+            <div class="history-item">
+              <div>
+                <div class="hist-main">${brDate} • ${item.title}</div>
+                <div class="hist-sub">${item.sub}</div>
+              </div>
+              <div class="hist-right">
+                <strong style="color:${color}; font-size:0.9rem;">${sign} ${formatBRL(item.amount)}</strong>
+                <button class="del-btn" onclick="deleteRecord('${item.type}', ${item.id})">X</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      renderMaintenance();
+    }
+
+    init();
+  </script>
+</body>
+</html>
